@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alefh & Kemuh | Portfólio Artístico</title>
+<meta name="description" content="Alefh & Kemuh - Música, emoção e entretenimento para o seu evento. Shows sertanejos para eventos públicos, particulares e corporativos.">
+<style>
+  :root{
+    --azul-marinho:#0a1128;
+    --azul-royal:#1a2a6c;
+    --azul-card:#111b3a;
+    --dourado:#d4af37;
+    --dourado-claro:#f0d87c;
+    --branco:#ffffff;
+    --cinza:#c9cdd6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+    background:var(--azul-marinho);
+    color:var(--branco);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-weight:800;letter-spacing:.5px;}
+
+  /* ===== NAVEGAÇÃO / ABAS ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,17,40,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--dourado);
+  }
+  .nav-container{
+    max-width:1200px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 20px;
+  }
+  .logo-nav{font-size:1.4rem;font-weight:800;color:var(--branco);cursor:pointer;}
+  .logo-nav span{color:var(--dourado);}
+  nav ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap;}
+  nav a{
+    color:var(--cinza);text-decoration:none;
+    padding:8px 16px;border-radius:30px;
+    font-size:.95rem;transition:.3s;cursor:pointer;display:block;
+  }
+  nav a:hover,nav a.active{background:var(--dourado);color:var(--azul-marinho);font-weight:700;}
+  .menu-toggle{display:none;font-size:1.8rem;background:none;border:none;color:var(--dourado);cursor:pointer;}
+
+  /* ===== ABAS ===== */
+  .tab{display:none;animation:fade .6s ease;}
+  .tab.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(15px);}to{opacity:1;transform:none;}}
+  .container{max-width:1100px;margin:0 auto;padding:60px 20px;}
+
+  /* ===== CAPA ===== */
+  .hero{
+    min-height:88vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(rgba(10,17,40,.72),rgba(10,17,40,.94)),
+      url('foto1.jpg') center/cover no-repeat;
+    padding:40px 20px;
+  }
+  .hero img.logo-hero{max-width:260px;width:60%;margin-bottom:20px;}
+  .hero h1{
+    font-size:clamp(2.5rem,8vw,5rem);
+    background:linear-gradient(90deg,#fff,var(--dourado-claro),#fff);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero .sub{font-size:1.3rem;color:var(--dourado);margin:15px 0;font-style:italic;}
+  .hero p{max-width:600px;color:var(--cinza);}
+  .linha-dourada{width:120px;height:3px;background:var(--dourado);margin:20px auto;border-radius:2px;}
+  .btn{
+    display:inline-block;margin-top:25px;
+    background:var(--dourado);color:var(--azul-marinho);
+    padding:14px 34px;border-radius:40px;font-weight:700;
+    text-decoration:none;transition:.3s;border:none;cursor:pointer;font-size:1rem;
+  }
+  .btn:hover{background:var(--dourado-claro);transform:translateY(-3px);box-shadow:0 10px 25px rgba(212,175,55,.3);}
+
+  /* ===== TÍTULOS ===== */
+  .sec-title{text-align:center;font-size:2.3rem;margin-bottom:10px;}
+  .sec-title span{color:var(--dourado);}
+  .sec-sub{text-align:center;color:var(--cinza);margin-bottom:45px;max-width:700px;margin-left:auto;margin-right:auto;}
+
+  /* ===== QUEM SOMOS ===== */
+  .quem{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .quem img{width:100%;border-radius:14px;border:2px solid var(--dourado);filter:grayscale(.25);}
+  .quem p{color:var(--cinza);margin-bottom:15px;}
+  .quem h3{color:var(--dourado);margin:25px 0 8px;}
+
+  /* ===== CARDS (ONDE ATUAMOS / DIFERENCIAIS) ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .card{
+    background:var(--azul-card);
+    border:1px solid rgba(212,175,55,.3);
+    border-radius:14px;padding:28px 24px;transition:.3s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--dourado);box-shadow:0 12px 30px rgba(0,0,0,.4);}
+  .card .ico{font-size:2rem;margin-bottom:12px;}
+  .card h3{color:var(--dourado-claro);font-size:1.15rem;margin-bottom:8px;}
+  .card p{color:var(--cinza);font-size:.95rem;}
+
+  /* ===== GALERIA ===== */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;grid-auto-flow:dense;}
+  .galeria figure{
+    position:relative;overflow:hidden;border-radius:12px;
+    border:2px solid rgba(212,175,55,.4);cursor:pointer;margin:0;
+  }
+  .galeria .grande{grid-column:span 2;}
+  .galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s;min-height:230px;}
+  .galeria figure:hover img{transform:scale(1.08);}
+  .pb{filter:grayscale(1);}
+  .pb:hover{filter:grayscale(0);}
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox{
+    display:none;position:fixed;inset:0;z-index:200;
+    background:rgba(5,8,20,.95);align-items:center;justify-content:center;
+    padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:90%;max-height:88%;border-radius:12px;border:3px solid var(--dourado);}
+  .lightbox .fechar{position:absolute;top:20px;right:30px;font-size:2.5rem;color:var(--dourado);cursor:pointer;}
+
+  /* ===== CONTATO ===== */
+  .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .info-contato div{
+    background:var(--azul-card);border:1px solid rgba(212,175,55,.3);
+    border-radius:12px;padding:20px;margin-bottom:16px;display:flex;align-items:center;gap:15px;
+  }
+  .info-contato .ico{font-size:1.6rem;}
+  .info-contato a{color:var(--branco);text-decoration:none;}
+  .info-contato a:hover{color:var(--dourado);}
+  .qr-box{text-align:center;background:var(--azul-card);border:1px solid var(--dourado);border-radius:14px;padding:25px;}
+  .qr-box img{width:220px;max-width:100%;background:#fff;padding:12px;border-radius:12px;border:3px solid var(--dourado);}
+  .qr-box p{margin-top:15px;color:var(--cinza);}
+
+  form input,form textarea{
+    width:100%;padding:14px;margin-bottom:14px;border-radius:10px;
+    border:1px solid rgba(212,175,55,.3);background:var(--azul-marinho);color:#fff;font-family:inherit;
+  }
+  form input:focus,form textarea:focus{outline:none;border-color:var(--dourado);}
+
+  /* ===== RODAPÉ ===== */
+  footer{background:#060a18;border-top:1px solid var(--dourado);text-align:center;padding:30px 20px;color:var(--cinza);font-size:.9rem;}
+  footer span{color:var(--dourado);font-weight:700;}
+
+  /* ===== RESPONSIVO ===== */
+  @media(max-width:820px){
+    .menu-toggle{display:block;}
+    nav{width:100%;}
+    nav ul{display:none;flex-direction:column;width:100%;margin-top:12px;}
+    nav ul.show{display:flex;}
+    nav a{text-align:center;}
+    .nav-container{flex-wrap:wrap;}
+    .quem,.contato-grid{grid-template-columns:1fr;}
+    .galeria .grande{grid-column:span 1;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== CABEÇALHO / ABAS ===== -->
+<header>
+  <div class="nav-container">
+    <div class="logo-nav" onclick="mostrar('capa')">ALEFH <span>&</span> KEMUH</div>
+    <button class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('show')">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a onclick="mostrar('capa')" class="active">Início</a></li>
+        <li><a onclick="mostrar('quem')">Quem Somos</a></li>
+        <li><a onclick="mostrar('atuacao')">Onde Atuamos</a></li>
+        <li><a onclick="mostrar('diferenciais')">Diferenciais</a></li>
+        <li><a onclick="mostrar('galeria')">Galeria</a></li>
+        <li><a onclick="mostrar('contato')">Contato</a></li>
+        <li><a onclick="mostrar('agenda')">Agenda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== ABA: CAPA ===== -->
+<section id="capa" class="tab active">
+  <div class="hero">
+    <h1>ALEFH & KEMUH</h1>
+    <div class="linha-dourada"></div>
+    <p class="sub">Portfólio Artístico</p>
+    <p>Música, emoção e entretenimento para o seu evento. Shows para eventos públicos, particulares e corporativos.</p>
+    <button class="btn" onclick="mostrar('contato')">Contrate um Show</button>
+  </div>
+</section>
+
+<!-- ===== ABA: QUEM SOMOS ===== -->
+<section id="quem" class="tab">
+  <div class="container">
+    <h2 class="sec-title">Quem <span>Somos</span></h2>
+    <div class="sec-sub">A trilha sonora ideal para grandes momentos.</div>
+    <div class="quem">
+      <img src="foto2.jpg" alt="Alefh & Kemuh no palco">
+      <div>
+        <p>A história de <strong>Alefh & Kemuh</strong> começou em 2024, movida pela paixão pela música sertaneja, pelo palco e pela conexão verdadeira com o público.</p>
+        <p>Desde o início da trajetória, a dupla vem levando entretenimento, alegria e boa música para os mais diversos tipos de eventos. Com presença de palco, carisma e um repertório que une grandes sucessos sertanejos, músicas atuais e canções que marcaram gerações, Alefh & Kemuh proporcionam apresentações envolventes e memoráveis.</p>
+        <p>A dupla atua em bares, casas noturnas, eventos particulares, casamentos, aniversários, eventos corporativos, festividades municipais e shows promovidos por prefeituras.</p>
+        <h3>Nossa Missão</h3>
+        <p>Levar música de qualidade, energia e emoção para cada evento, criando momentos especiais para o público e entregando segurança, profissionalismo e excelência aos contratantes.</p>
+        <h3>Nosso Propósito</h3>
+        <p>Transformar cada apresentação em uma experiência única, aproximando pessoas por meio da música sertaneja, da alegria e da interação no palco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABA: ONDE ATUAMOS ===== -->
+<section id="atuacao" class="tab">
+  <div class="container">
+    <h2 class="sec-title">Shows para <span>todos os momentos</span></h2>
+    <div class="sec-sub">Um show versátil, animado e adaptável a diferentes formatos, públicos e ocasiões.</div>
+    <div class="grid">
+      <div class="card"><div class="ico">🎉</div><h3>Eventos Particulares</h3><p>Aniversários, confraternizações, chá-bar, festas familiares e celebrações especiais.</p></div>
+      <div class="card"><div class="ico">💍</div><h3>Casamentos</h3><p>Repertório personalizado para recepção, festa e momentos marcantes da celebração.</p></div>
+      <div class="card"><div class="ico">🎓</div><h3>Formaturas</h3><p>Show animado para comemorar grandes conquistas com muita música e interação.</p></div>
+      <div class="card"><div class="ico">🍻</div><h3>Bares e Restaurantes</h3><p>Apresentações que valorizam o ambiente, envolvem o público e mantêm a energia da casa.</p></div>
+      <div class="card"><div class="ico">🎤</div><h3>Casas de Shows e Noturnas</h3><p>Repertório forte, presença de palco e performance para noites de grande público.</p></div>
+      <div class="card"><div class="ico">🏢</div><h3>Eventos Corporativos</h3><p>Shows para convenções, confraternizações, premiações, campanhas e eventos empresariais.</p></div>
+      <div class="card"><div class="ico">🤠</div><h3>Feiras, Rodeios e Festivais</h3><p>Apresentações preparadas para eventos de maior porte, com repertório sertanejo e energia de palco.</p></div>
+      <div class="card"><div class="ico">🏛️</div><h3>Eventos Municipais e Prefeituras</h3><p>Shows para festas tradicionais, aniversários de cidade, festas agropecuárias e eventos culturais.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABA: DIFERENCIAIS ===== -->
+<section id="diferenciais" class="tab">
+  <div class="container">
+    <h2 class="sec-title">Por que escolher <span>Alefh & Kemuh?</span></h2>
+    <div class="sec-sub">Uma experiência completa de música, energia e entretenimento.</div>
+    <div class="grid">
+      <div class="card"><div class="ico">🎵</div><h3>Repertório Atualizado</h3><p>Grandes clássicos sertanejos, sucessos atuais e músicas que o público gosta de cantar junto.</p></div>
+      <div class="card"><div class="ico">🙌</div><h3>Interação com o Público</h3><p>A dupla transforma o show em uma experiência próxima, leve e animada do início ao fim.</p></div>
+      <div class="card"><div class="ico">🔥</div><h3>Energia no Palco</h3><p>Presença, entrega e emoção em cada música, mantendo o público sempre envolvido.</p></div>
+      <div class="card"><div class="ico">🎚️</div><h3>Estrutura Profissional</h3><p>Comprometimento com a qualidade artística, organização e alinhamento técnico.</p></div>
+      <div class="card"><div class="ico">⏰</div><h3>Pontualidade e Responsabilidade</h3><p>Respeito ao contratante, à produção e ao público em todas as etapas do evento.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>Atendimento Personalizado</h3><p>Cada contratação é tratada de forma individual, considerando o perfil do evento e do cliente.</p></div>
+      <div class="card"><div class="ico">🌟</div><h3>Experiência Pública e Privada</h3><p>Preparados para celebrações intimistas e grandes eventos, feiras, festivais e shows municipais.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABA: GALERIA ===== -->
+<section id="galeria" class="tab">
+  <div class="container">
+    <h2 class="sec-title">Alefh & Kemuh <span>no palco</span></h2>
+    <div class="sec-sub">Momentos que marcam cada apresentação.</div>
+    <div class="galeria">
+      <figure class="grande" onclick="abrirLightbox('foto1.jpg')"><img src="foto1.jpg" alt="Show com iluminação"></figure>
+      <figure onclick="abrirLightbox('foto3.jpg')"><img src="foto3.jpg" alt="Dupla no palco"></figure>
+      <figure onclick="abrirLightbox('foto6.jpg')"><img src="foto6.jpg" alt="Show com luz verde"></figure>
+      <figure onclick="abrirLightbox('foto4.jpg')"><img src="foto4.jpg" alt="Cantando com luz vermelha"></figure>
+      <figure onclick="abrirLightbox('foto5.jpg')"><img src="foto5.jpg" class="pb" alt="Foto artística"></figure>
+      <figure onclick="abrirLightbox('foto7.jpg')"><img src="foto7.jpg" alt="Palco com painel de LED"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABA: CONTATO ===== -->
+<section id="contato" class="tab">
+  <div class="container">
+    <h2 class="sec-title">Contatos <span>para Shows</span></h2>
+    <div class="sec-sub">Entre em contato e leve Alefh & Kemuh para o seu evento.</div>
+    <div class="contato-grid">
+      <div class="info-contato">
+        <div>
+          <span class="ico">📱</span>
+          <div><strong>Telefone / WhatsApp</strong><br>
+          <a href="https://wa.me/5542984355683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostei%20muito%20da%20proposta%20apresentada.%20Gostaria%20de%20verificar%20a%20disponibilidade%20para%20meu%20evento%20e%20receber%20um%20or%C3%A7amento.%20Se%20poss%C3%ADvel%2C%20tamb%C3%A9m%20gostaria%20de%20conhecer%20os%20pacotes%20e%20servi%C3%A7os%20dispon%C3%ADveis.%20Muito%20obrigado!" target="_blank">(42) 984355683</a></div>
+        </div>
+        <div>
+          <span class="ico">✉️</span>
+          <div><strong>E-mail</strong><br>
+          <a href="mailto:Showsalefhekemuh@outlook.com">Showsalefhekemuh@outlook.com</a></div>
+        </div>
+        <div>
+          <span class="ico">📸</span>
+          <div><strong>Instagram</strong><br>
+          <a href="https://www.instagram.com/alefh_e_kemuh" target="_blank">@AlefheKemuh</a></div>
+        </div>
+        <form onsubmit="enviar(event)">
+          <input type="text" placeholder="Seu nome" required>
+          <input type="email" placeholder="Seu e-mail" required>
+          <textarea rows="4" placeholder="Conte sobre o seu evento..." required></textarea>
+          <button class="btn" type="submit">Enviar Mensagem</button>
+        </form>
+      </div>
+      <div class="qr-box">
+        <img src="qrcode.png" alt="QR Code Alefh & Kemuh">
+        <p>Aponte a câmera para o QR Code e acompanhe <span style="color:var(--dourado)">Alefh & Kemuh</span> no Youtube.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABA: AGENDA ===== -->
+<section id="agenda" class="tab">
+  <div class="container">
+    <h2 class="sec-title">Nossa <span>Agenda</span></h2>
+    <div class="sec-sub">Confira onde Alefh & Kemuh estarão se apresentando.</div>
+
+    <h3 class="mes-titulo">Dezembro</h3>
+    <div class="agenda-lista">
+
+      <div class="show-item"><div class="show-data"><span class="dia">02</span><span class="mes">Dez</span></div><div class="show-info"><h3>Pestana Bar</h3><p>Carambeí - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">04</span><span class="mes">Dez</span></div><div class="show-info"><h3>Pança</h3><p>A confirmar</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">05</span><span class="mes">Dez</span></div><div class="show-info"><h3>Feira Rodoviária</h3><p>Carambeí - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">05</span><span class="mes">Dez</span></div><div class="show-info"><h3>Bendito Chopp</h3><p>A confirmar</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">08</span><span class="mes">Dez</span></div><div class="show-info"><h3>Almoço da Padroeira</h3><p>Carambeí - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">09</span><span class="mes">Dez</span></div><div class="show-info"><h3>Pestana</h3><p>Carambeí - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">10</span><span class="mes">Dez</span></div><div class="show-info"><h3>4º Parada - Carmo</h3><p>Carambeí - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">11</span><span class="mes">Dez</span></div><div class="show-info"><h3>Real Snooker</h3><p>A confirmar</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">12</span><span class="mes">Dez</span></div><div class="show-info"><h3>Seu Barzin</h3><p>Ponta Grossa - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">12</span><span class="mes">Dez</span></div><div class="show-info"><h3>Brega</h3><p>A confirmar</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">13</span><span class="mes">Dez</span></div><div class="show-info"><h3>Corrido - Carmo</h3><p>Carambeí - PR</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">13</span><span class="mes">Dez</span></div><div class="show-info"><h3>Show Noturno</h3><p>A confirmar</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">16</span><span class="mes">Dez</span></div><div class="show-info"><h3>Formatura</h3><p>Evento Particular</p></div></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">17-20</span><span class="mes">Dez</span></div><div class="show-info"><h3>Evento Privado</h3><p>Datas reservadas</p></div></div>
+
+      <div class="show-item show-livre"><div class="show-data"><span class="dia">24</span><span class="mes">Dez</span></div><div class="show-info"><h3>Data Disponível</h3><p>Contrate seu show</p></div><span class="tag-livre">LIVRE</span></div>
+
+      <div class="show-item show-livre"><div class="show-data"><span class="dia">26</span><span class="mes">Dez</span></div><div class="show-info"><h3>Data Disponível</h3><p>Contrate seu show</p></div><span class="tag-livre">LIVRE</span></div>
+
+      <div class="show-item show-livre"><div class="show-data"><span class="dia">27</span><span class="mes">Dez</span></div><div class="show-info"><h3>Data Disponível</h3><p>Contrate seu show</p></div><span class="tag-livre">LIVRE</span></div>
+
+      <div class="show-item"><div class="show-data"><span class="dia">29</span><span class="mes">Dez</span></div><div class="show-info"><h3>Seu Barzin</h3><p>Ponta Grossa - PR</p></div></div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px;">
+      <a class="btn" href="https://wa.me/5542984355683?text=Ol%C3%A1!%20Vi%20na%20agenda%20do%20site%20que%20voc%C3%AAs%20t%C3%AAm%20datas%20dispon%C3%ADveis%20e%20gostaria%20de%20reservar%20um%20show!" target="_blank">Reservar uma Data Livre</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" onclick="fecharLightbox()">
+  <span class="fechar">&times;</span>
+  <img src="" id="lightbox-img" alt="Ampliada">
+</div>
+
+<!-- ===== RODAPÉ ===== -->
+<footer>
+  <p><span>ALEFH & KEMUH</span> — A trilha sonora ideal para grandes momentos.</p>
+  <p>© 2024 Alefh & Kemuh. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // Navegação por abas
+  function mostrar(id){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+    event && event.target.classList.add('active');
+    document.getElementById('menu').classList.remove('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // Lightbox da galeria
+  function abrirLightbox(src){
+    document.getElementById('lightbox-img').src=src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function fecharLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  // Formulário de contato (abre WhatsApp)
+  function enviar(e){
+    e.preventDefault();
+    const nome=e.target[0].value;
+    const msg=e.target[2].value;
+    const texto=`Olá! Meu nome é ${nome}. ${msg}`;
+    window.open(`https://wa.me/5542984355683?text=${encodeURIComponent(texto)}`,'_blank');
+  }
+</script>
+
+</body>
+</html>
