@@ -403,6 +403,8 @@
     .nav-container{flex-wrap:wrap;}
     .quem,.contato-grid{grid-template-columns:1fr;}
     .galeria .grande{grid-column:span 1;}
+    .tab,.tab.active{display:block;animation:none;}
+    .tab{scroll-margin-top:82px;}
     .agenda-cabecalho{align-items:flex-start;flex-direction:column;}
     .calendario-wrap{padding:12px;}
     .calendario-semanas{gap:4px;}
@@ -647,6 +649,13 @@
 <script>
   // Navegação por abas
   function mostrar(id){
+    if(window.matchMedia('(max-width: 820px)').matches){
+      const secao=document.getElementById(id);
+      if(secao) secao.scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('menu').classList.remove('show');
+      return;
+    }
+
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
